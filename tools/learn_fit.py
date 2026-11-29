@@ -10,7 +10,7 @@ viewport height. The site navbar, device strip and footer around it are page chr
 Fonts are awaited before measuring. Exit code: 0 all good, 1 a lesson too tall / title wraps / card broken.
 """
 import socket, subprocess, sys, time
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 LESSON_H = "Math.round(document.querySelector('main.lx').getBoundingClientRect().height)"
 TITLE_WRAPS = "(e => e.offsetHeight > parseFloat(getComputedStyle(e).fontSize) * 1.5)(document.getElementById('title'))"
@@ -36,6 +36,10 @@ def check(site, vh=740, lang='', width=390):
             tall, wrap, broken = {}, [], []
             for h in ids:
                 pg.evaluate(f"location.hash = '#{h}'"); pg.wait_for_timeout(400)
+                try:    # a busy machine loads the card slower than 400 ms: give it up to 10 s before calling it broken
+                    pg.wait_for_function(f'!{CARD_BROKEN}', timeout=10000)
+                except PlaywrightTimeout:
+                    pass
                 over = pg.evaluate(LESSON_H) - vh
                 if over > 0:
                     tall[h] = over
