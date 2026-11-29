@@ -277,7 +277,10 @@ img{max-width:100%;display:block;}
 .price li{display:flex;gap:8px;font-size:14px;line-height:20px;color:var(--text-2);}
 .price li .ico-s{color:var(--accent-text);margin-top:2px;}
 .price .btn{align-self:stretch;}
-@media (max-width:860px){.prices{grid-template-columns:1fr;}}
+.prices.p4{grid-template-columns:repeat(4,1fr);}
+.price .kick{margin:0 0 -12px;}
+@media (max-width:1100px){.prices.p4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:860px){.prices,.prices.p4{grid-template-columns:1fr;}}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:8px;}
@@ -296,7 +299,7 @@ img{max-width:100%;display:block;}
 .final .h1{font-size:48px;line-height:1;}
 @media (max-width:720px){.final{padding:64px 16px;}.final .h1{font-size:30px;line-height:36px;}}
 .foot{border-top:1px solid var(--border);margin-top:48px;padding:32px 0 32px;}
-.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;}
+.foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:32px;}
 .foot h4{font-size:14px;line-height:20px;margin-bottom:8px;}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;}
 .foot a{font-size:14px;line-height:20px;color:var(--text-2);text-decoration:none;}
@@ -309,7 +312,7 @@ img{max-width:100%;display:block;}
 @media (max-width:720px){
   .foot{margin-top:0;padding:24px 0 96px;}
   #live{padding-bottom:32px;}
-  .foot .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;}
+  .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;}
   .foot .cols > div:first-child{grid-column:1 / -1;}
   .foot h4{font-size:13px;line-height:20px;margin-bottom:4px;}
   .foot a{font-size:13px;line-height:20px;}
