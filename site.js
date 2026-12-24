@@ -285,7 +285,8 @@
     var input = document.getElementById('ask-input'), send = document.getElementById('ask-send');
     var fab = document.querySelector('.ask-fab');
     var api = panel.getAttribute('data-api').replace(/\/$/, '') + '/server/public/ask';
-    var docsBase = 'https://github.com/AngelStreetCorp/virtualpytest/blob/main/docs/';
+    var repoBase = 'https://github.com/AngelStreetCorp/virtualpytest/blob/main/';
+    var docsBase = repoBase + 'docs/';
     var KEY = 'askai:history', MAX = 40, history = [], busy = false;
     /* This visit's last 2 answered turns, sent with each question so a follow-up ("what parameters does it need?") keeps its context. */
     var turns = [], TURNS = 2;
@@ -311,7 +312,9 @@
       d.appendChild(document.createTextNode(t('Sources: ')));
       paths.forEach(function(p, i){
         if(i) d.appendChild(document.createTextNode(' · '));
-        var a = document.createElement('a'); a.href = docsBase + p; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p; d.appendChild(a);
+        /* A source outside docs/ comes as "../<path>" (public repo file): link and label it from the repo root. */
+        var out = p.indexOf('../') === 0, shown = out ? p.slice(3) : p;
+        var a = document.createElement('a'); a.href = (out ? repoBase : docsBase) + shown; a.target = '_blank'; a.rel = 'noopener'; a.textContent = shown; d.appendChild(a);
       });
       return d;
     }
